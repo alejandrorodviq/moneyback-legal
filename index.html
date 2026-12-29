@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyBack — Privacy Policy / Política de Privacidad</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #007ea7;
+      --accent-soft: #e6f4f9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #0d1117;
+        --border: #262c36;
+        --text: #e6edf3;
+        --muted: #9aa4b2;
+        --accent: #00e5ff;
+        --accent-soft: rgba(0, 229, 255, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .brand span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    h2:first-child { margin-top: 0; }
+    p, li { color: var(--text); font-size: 0.98rem; }
+    ul { padding-left: 20px; }
+    .badge {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .hidden { display: none; }
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    code {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>MoneyBack</h1>
+        <span id="subtitle">Política de Privacidad · Privacy Policy</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-es" type="button" onclick="setLang('es')">Español</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="content-es">
+        <div class="badge">Última actualización: 29 de diciembre de 2026</div>
+        <h2>1. Enfoque 100% local (sin servidores propios)</h2>
+        <p>
+          <strong>MoneyBack</strong> (<code>com.alejandrorodviq.moneyback</code>) es una aplicación
+          de control de finanzas personales diseñada bajo el principio <em>local-first</em>.
+          Todos tus registros financieros (cuentas, saldos, movimientos, presupuestos, metas,
+          recurrentes, etiquetas, gastos compartidos y respaldos) se almacenan exclusivamente en
+          tu dispositivo. <strong>No operamos servidores propios, no creamos cuentas de usuario
+          en la nube y no vendemos ni compartimos tus datos con terceros.</strong>
+        </p>
+
+        <h2>2. Datos y permisos opcionales</h2>
+        <ul>
+          <li>
+            <strong>Acceso a notificaciones (<code>NotificationListenerService</code> — opcional):</strong>
+            Solo se activa si tú lo habilitas manualmente en los ajustes de Android. Se utiliza
+            únicamente para detectar alertas de compras o transferencias (por ejemplo Google Wallet
+            o SMS bancarios/SINPE) y colocarlas en tu bandeja <em>“Por confirmar”</em>. El texto se
+            procesa localmente en tu teléfono y nunca se envía a servidores del desarrollador.
+            MoneyBack <strong>no</strong> solicita el permiso <code>READ_SMS</code>.
+          </li>
+          <li>
+            <strong>Correo bancario vía IMAP (opcional):</strong> Si decides conectar tu correo
+            (Gmail, iCloud, Yahoo u otro servidor IMAP TLS), la conexión ocurre directamente desde
+            tu dispositivo hacia tu proveedor de correo en modo solo lectura. Tu contraseña de
+            aplicación se cifra con <strong>Android Keystore (AES-256-GCM)</strong>, se excluye
+            de las copias en la nube de Android y nunca se incluye en respaldos JSON.
+          </li>
+          <li>
+            <strong>Notificaciones locales (<code>POST_NOTIFICATIONS</code>):</strong> Usadas para
+            alertas de pendientes, vencimientos de tarjeta, presupuestos, recurrentes y resúmenes
+            configurables (con opción para ocultar montos).
+          </li>
+          <li>
+            <strong>Biometría / PIN (<code>USE_BIOMETRIC</code>):</strong> El bloqueo biométrico lo
+            gestiona el sistema operativo; MoneyBack no accede a tu huella ni rostro. Si activas un
+            PIN, solo se guarda su hash con salt (SHA-256) localmente.
+          </li>
+          <li>
+            <strong>Imágenes de tarjeta y respaldos:</strong> Las imágenes que selecciones para tus
+            cuentas y los respaldos JSON/CSV permanecen en tu dispositivo salvo que tú decidas
+            compartirlos manualmente.
+          </li>
+        </ul>
+
+        <h2>3. Servicios externos utilizados</h2>
+        <ul>
+          <li>
+            <strong>API pública de tipos de cambio:</strong> Al actualizar tasas de cambio se
+            realiza una consulta anónima únicamente con los códigos de moneda (por ejemplo
+            <code>USD</code>, <code>CRC</code>). Nunca se envían saldos ni datos personales.
+          </li>
+          <li>
+            <strong>Google Play Billing:</strong> Las compras únicas y los códigos promocionales de
+            <strong>MoneyBack Pro</strong> son procesados íntegramente por Google Play según su
+            propia política de privacidad. MoneyBack no recibe ni almacena datos de tu tarjeta.
+          </li>
+        </ul>
+
+        <h2>4. Publicidad, analítica y rastreo</h2>
+        <p>
+          MoneyBack <strong>no</strong> incluye anuncios, SDKs de publicidad ni rastreadores de
+          comportamiento de terceros.
+        </p>
+
+        <h2>5. Control y eliminación de datos</h2>
+        <p>
+          Puedes editar, exportar (CSV/JSON) o eliminar tus datos en cualquier momento desde la
+          aplicación. Al desinstalar MoneyBack se elimina la base de datos local y las credenciales
+          cifradas en Android Keystore.
+        </p>
+
+        <h2>6. Contacto</h2>
+        <p>
+          Si tienes preguntas sobre esta política de privacidad, contáctanos en:
+          <a href="mailto:solrod.help@gmail.com">solrod.help@gmail.com</a>
+        </p>
+      </section>
+
+      <section id="content-en" class="hidden">
+        <div class="badge">Last updated: December 29, 2026</div>
+        <h2>1. 100% Local-First Design (No Developer Servers)</h2>
+        <p>
+          <strong>MoneyBack</strong> (<code>com.alejandrorodviq.moneyback</code>) is a personal
+          finance app built with a <em>local-first</em> architecture. All of your financial records
+          (accounts, balances, transactions, budgets, goals, recurring items, tags, shared expenses,
+          and backups) are stored strictly on your device. <strong>We do not operate developer
+          servers, we do not require cloud accounts, and we never sell or share your data with
+          third parties.</strong>
+        </p>
+
+        <h2>2. Optional Permissions &amp; On-Device Data</h2>
+        <ul>
+          <li>
+            <strong>Notification Access (<code>NotificationListenerService</code> — optional):</strong>
+            Only active if you explicitly enable it in Android settings. It is used solely to detect
+            payment or bank/SINPE alerts locally and queue them in your <em>Pending</em> inbox for
+            manual review. Notification text never leaves your device. MoneyBack does
+            <strong>not</strong> request <code>READ_SMS</code>.
+          </li>
+          <li>
+            <strong>Bank Email via IMAP (optional):</strong> If you configure email sync (Gmail,
+            iCloud, Yahoo, or a custom TLS IMAP host), your device connects directly to your mail
+            provider in read-only mode. Your app password is encrypted with
+            <strong>Android Keystore (AES-256-GCM)</strong>, excluded from Android cloud backups,
+            and never included in JSON backups.
+          </li>
+          <li>
+            <strong>Local Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used for pending
+            summaries, credit card due dates, budgets, recurring rules, and optional weekly digests
+            with a privacy mode to hide amounts.
+          </li>
+          <li>
+            <strong>Biometrics / PIN (<code>USE_BIOMETRIC</code>):</strong> Handled directly by the
+            Android OS. MoneyBack never accesses biometric data. Optional PINs are stored locally
+            as salted SHA-256 hashes only.
+          </li>
+          <li>
+            <strong>Card Images &amp; Backups:</strong> Custom card images and CSV/JSON exports
+            remain on your device unless you choose to share them manually.
+          </li>
+        </ul>
+
+        <h2>3. External Services</h2>
+        <ul>
+          <li>
+            <strong>Exchange Rate API:</strong> Currency rate refreshes perform anonymous requests
+            containing only currency codes (e.g. <code>USD</code>, <code>CRC</code>). No balances or
+            personal details are transmitted.
+          </li>
+          <li>
+            <strong>Google Play Billing:</strong> Optional one-time upgrades and promo codes for
+            <strong>MoneyBack Pro</strong> are processed directly by Google Play under Google's
+            privacy policy. MoneyBack never sees or stores payment card details.
+          </li>
+        </ul>
+
+        <h2>4. Ads, Analytics &amp; Tracking</h2>
+        <p>
+          MoneyBack contains <strong>no</strong> ads, advertising SDKs, or third-party behavioral
+          trackers.
+        </p>
+
+        <h2>5. Your Control &amp; Data Deletion</h2>
+        <p>
+          You may edit, export (CSV/JSON), or delete your data inside the app at any time.
+          Uninstalling MoneyBack permanently removes the local database and Android Keystore
+          secrets.
+        </p>
+
+        <h2>6. Contact</h2>
+        <p>
+          If you have any questions about this privacy policy, please contact:
+          <a href="mailto:solrod.help@gmail.com">solrod.help@gmail.com</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      MoneyBack · <code>com.alejandrorodviq.moneyback</code>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isEs = lang === 'es';
+      document.getElementById('content-es').classList.toggle('hidden', !isEs);
+      document.getElementById('content-en').classList.toggle('hidden', isEs);
+      document.getElementById('btn-es').classList.toggle('active', isEs);
+      document.getElementById('btn-en').classList.toggle('active', !isEs);
+      document.documentElement.lang = lang;
+    }
+    var browserLang = (navigator.language || 'es').toLowerCase();
+    setLang(browserLang.startsWith('en') ? 'en' : 'es');
+  </script>
+</body>
+</html>
